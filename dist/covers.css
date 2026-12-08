@@ -1,0 +1,50 @@
+/* Each chapter is an independent album cover, followed by a miniature contact strip. */
+.collection{max-width:1600px;padding-top:6rem;padding-bottom:1rem}
+.album-grid{display:flex;flex-direction:column;gap:7rem}
+.album-card{display:block;width:100%;text-align:left;background:#fff;position:relative}
+.cover-open{display:block;width:100%;padding:0;border:0;background:#fff;cursor:pointer}
+.cover-wrap{position:relative;width:100%;height:min(76vh,60rem);height:min(76svh,60rem);min-height:30rem;aspect-ratio:auto;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.cover-wrap::after{inset:.8rem;border:1px solid #dfd1b680;z-index:3}
+.cover-wrap .cover-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transform:none;transition:opacity 1.8s ease-in-out!important;will-change:opacity;pointer-events:none}
+.cover-wrap .cover-slide.is-visible{opacity:1}
+.album-card:hover .cover-wrap img{transform:none}
+.cover-filmstrip{position:relative;display:flex;gap:.25rem;overflow-x:auto;overflow-y:hidden;width:100%;padding:.35rem 0 .4rem;min-height:3.3rem;border-bottom:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain;touch-action:pan-x;user-select:none;cursor:grab}
+.cover-filmstrip.dragging{cursor:grabbing}
+.cover-filmstrip::-webkit-scrollbar{height:3px}.cover-filmstrip::-webkit-scrollbar-thumb{background:var(--line)}
+.cover-filmstrip button{flex:0 0 4rem;width:4rem;height:2.75rem;padding:2px;border:1px solid transparent;background:#fff;cursor:pointer}
+.cover-filmstrip button.is-current{border-color:var(--gold);animation:coverMarker 2.6s ease-in-out infinite}
+.cover-filmstrip img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cover-caption{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:3rem;row-gap:1.4rem;align-items:center;padding:1.6rem .15rem 0}
+.album-card h3{font:500 clamp(1.75rem,2.8vw,2.5rem)/1.5 var(--serif);margin:0;color:var(--gold-dark)}
+.album-card h3 .lang-1{font-size:1.25rem;margin-top:.4rem;line-height:1.5}.album-card h3 .lang-2{font-size:1.15rem;margin-top:.15rem;line-height:1.5}
+.cover-details{display:flex;align-items:center;gap:2.5rem;font-size:.875rem;line-height:1.5;color:#7c7466}
+.cover-details .lang-line{font-size:.875rem}.cover-details .lang-1{margin-top:2px}
+.cover-view{color:var(--gold-dark);border-bottom:1px solid var(--line);padding-bottom:.45rem}
+.cover-view:hover{border-color:var(--gold)}
+.cover-pause{grid-column:2;justify-self:end;background:#fff;color:var(--gold-dark);border:1px solid var(--line);font-size:.875rem;padding:.6rem 1rem;min-height:2.75rem;text-align:left}
+.cover-pause .lang-line{font-size:.875rem;line-height:1.4}.cover-pause .lang-1{margin-top:1px}.cover-pause:hover{background:var(--soft)}.cover-pause:disabled{opacity:.75;cursor:default}
+@media(max-width:900px){.cover-caption{grid-template-columns:1fr;gap:1.2rem}.cover-details{justify-content:space-between}.cover-pause{grid-column:1;justify-self:start}.cover-wrap{min-height:25rem;height:70svh}}
+@media(max-width:700px){.collection{padding:3.5rem 5% 0}.album-grid{gap:4.5rem}.cover-wrap{height:auto;min-height:0;aspect-ratio:var(--cover-ratio,1.5);max-height:80svh}.is-slideshow .cover-wrap{height:64svh;min-height:22rem;max-height:42rem;aspect-ratio:auto}.cover-wrap::after{inset:.5rem}.cover-filmstrip{min-height:2.9rem;padding:.2rem 0 .3rem;gap:.18rem}.cover-filmstrip button{width:3.35rem;flex-basis:3.35rem;height:2.5rem}.cover-caption{padding-top:1.2rem;gap:1rem}.album-card h3{font-size:1.6rem}.album-card h3 .lang-1{font-size:1.05rem}.album-card h3 .lang-2{font-size:1rem}.cover-details{gap:1rem}.cover-pause{width:auto}.cover-pause .lang-line{display:inline}.cover-pause .lang-line+.lang-line:before{content:' / '}.cover-pause .lang-1{margin:0}}
+@keyframes coverMarker{0%,100%{box-shadow:inset 0 0 0 1px #94702d80}50%{box-shadow:inset 0 0 0 2px #94702d,0 0 0 2px #94702d20}}
+.cover-title .lang-line{clip-path:inset(0 0 0 0)}
+.cover-title.is-revealed .lang-line{animation:coverTyping 2.1s steps(var(--type-steps,30),end) both,coverHop .8s ease-out both;animation-delay:var(--type-delay,0s)}
+@keyframes coverTyping{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes coverHop{0%{transform:translateY(.25rem)}60%{transform:translateY(-.08rem)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.cover-filmstrip{scroll-behavior:auto}.cover-filmstrip button.is-current,.cover-title.is-revealed .lang-line{animation:none;clip-path:none;transform:none}}
+
+/* Explicit visitor request: cover autoplay and a soft dissolve remain enabled. */
+.cover-wrap .cover-slide.is-underneath{opacity:1;transition:none!important}
+.intro{display:flex;flex-direction:column;align-items:center;gap:1.8rem;padding-bottom:4rem}
+.intro .eyebrow,.intro h1,.intro .intro-copy{margin:0}
+.intro h1{line-height:1.22;padding:.1em 0;max-width:100%;overflow-wrap:normal}
+.intro .date{flex:none;width:auto;min-height:5.5rem;gap:1.2rem}
+.intro .date > span{flex:0 0 2.4rem;width:2.4rem;height:1px}
+.intro .date p{display:flex;flex-direction:column;gap:.25rem;line-height:1.65;width:auto}
+.intro .date p > .lang-line{width:auto;height:auto;background:none;margin:0;white-space:nowrap;line-height:1.65}
+.intro .intro-copy{line-height:1.9;max-width:38rem}.intro .text-link{margin-top:.2rem}
+.cover-pause{position:relative;min-width:15rem;padding:.8rem 3rem;border:1px solid #b69b65;border-radius:999px;background:linear-gradient(#fff,#fcfaf5);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #dfd1b650;text-align:center}
+.cover-pause::before,.cover-pause::after{content:'';position:absolute;top:50%;width:1.6rem;height:2.5rem;transform:translateY(-50%);background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 65'%3E%3Cg fill='none' stroke='%2394702d' stroke-width='1.3'%3E%3Cpath d='M8 60C13 40 25 23 30 5M14 45C3 42 1 32 4 25C14 28 17 36 14 45ZM22 30C12 24 12 15 17 9C25 14 26 23 22 30ZM15 43C28 46 36 38 36 30C26 30 19 35 15 43ZM25 20C35 21 39 13 37 7C29 9 26 14 25 20Z'/%3E%3C/g%3E%3C/svg%3E")}
+.cover-pause::before{left:.9rem}.cover-pause::after{right:.9rem;transform:translateY(-50%) scaleX(-1)}
+.cover-pause .lang-line{display:block;font-size:.875rem;line-height:1.4}.cover-pause .lang-line+.lang-line:before{content:none}.cover-pause .lang-1{margin-top:2px}
+.cover-pause:hover{background:#f9f5eb;border-color:var(--gold)}
+@media(max-width:700px){.intro{gap:1.4rem;padding-top:2.5rem;padding-bottom:3rem}.intro h1{font-size:clamp(2.65rem,11vw,3.6rem);line-height:1.25;white-space:nowrap}.intro .date{min-height:5.2rem}.intro .date p{font-size:1rem}.intro .intro-copy{max-width:20rem}.cover-pause{min-width:13rem;padding:.7rem 2.6rem}}
